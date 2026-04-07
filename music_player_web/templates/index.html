@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Playlist Musical</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <main class="layout">
+        <header class="hero">
+            <p class="hero-kicker">Reproductor Web</p>
+            <h1>Playlist con Lista Doblemente Enlazada</h1>
+            <p class="hero-subtitle">Administra canciones y navega entre pistas con anterior y siguiente.</p>
+        </header>
+
+        {% with messages = get_flashed_messages(with_categories=True) %}
+            {% if messages %}
+                <section class="alerts" aria-live="polite">
+                    {% for category, message in messages %}
+                        <article class="alert alert-{{ category }}">{{ message }}</article>
+                    {% endfor %}
+                </section>
+            {% endif %}
+        {% endwith %}
+
+        <section class="panel now-playing">
+            <h2>Reproduccion Actual</h2>
+            {% if current_song %}
+                <p class="song-title">{{ current_song.title }}</p>
+                <p class="song-artist">{{ current_song.artist }}</p>
+            {% else %}
+                <p class="muted">No hay canciones en la playlist.</p>
+            {% endif %}
+            <div class="actions-row">
+                <form action="{{ url_for('previous_song') }}" method="post">
+                    <button type="submit" class="btn btn-secondary">Anterior</button>
+                </form>
+                <form action="{{ url_for('next_song') }}" method="post">
+                    <button type="submit" class="btn btn-secondary">Siguiente</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="panel form-grid">
+            <article>
+                <h2>Agregar Cancion</h2>
+                <form action="{{ url_for('add_song') }}" method="post" class="stack">
+                    <label for="title">Titulo</label>
+                    <input id="title" name="title" type="text" placeholder="Ej: Bohemian Rhapsody" required>
+
+                    <label for="artist">Artista</label>
+                    <input id="artist" name="artist" type="text" placeholder="Ej: Queen" required>
+
+                    <button type="submit" class="btn btn-primary">Agregar a la playlist</button>
+                </form>
+            </article>
+
+            <article>
+                <h2>Eliminar Cancion</h2>
+                <form action="{{ url_for('remove_song') }}" method="post" class="stack">
+                    <label for="remove_title">Titulo a eliminar</label>
+                    <input id="remove_title" name="title" type="text" placeholder="Escribe el titulo exacto" required>
+                    <button type="submit" class="btn btn-danger">Eliminar pista</button>
+                </form>
+            </article>
+        </section>
+
+        <section class="panel">
+            <h2>Lista de Canciones</h2>
+            <p class="muted drag-help">Arrastra una tarjeta sobre otra para cambiar el orden de reproduccion.</p>
+            {% if playlist_is_empty %}
+                <p class="muted">Todavia no agregaste canciones.</p>
+            {% else %}
+                <div class="songs">
+                    {% for song in songs %}
+                        <article
+                            class="song-card {% if current_song is sameas(song) %}active{% endif %}"
+                            draggable="true"
+                            data-song-id="{{ song.song_id }}"
+                        >
+                            <p class="song-card-title">{{ song.title }}</p>
+                            <p class="song-card-artist">{{ song.artist }}</p>
+                            {% if current_song is sameas(song) %}
+                                <span class="badge">Sonando ahora</span>
+                            {% endif %}
+                        </article>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </section>
+
+        <form id="reorder-form" action="{{ url_for('reorder_songs') }}" method="post" hidden>
+            <input type="hidden" id="source_id" name="source_id">
+            <input type="hidden" id="target_id" name="target_id">
+        </form>
+    </main>
+
+    <script>
+        const songCards = document.querySelectorAll('.song-card');
+        const reorderForm = document.getElementById('reorder-form');
+        const sourceInput = document.getElementById('source_id');
+        const targetInput = document.getElementById('target_id');
+
+        let draggedId = null;
+
+        songCards.forEach((card) => {
+            card.addEventListener('dragstart', (event) => {
+                draggedId = card.dataset.songId;
+                event.dataTransfer.effectAllowed = 'move';
+                card.classList.add('dragging');
+            });
+
+            card.addEventListener('dragend', () => {
+                card.classList.remove('dragging');
+                draggedId = null;
+            });
+
+            card.addEventListener('dragover', (event) => {
+                event.preventDefault();
+                card.classList.add('drag-over');
+            });
+
+            card.addEventListener('dragleave', () => {
+                card.classList.remove('drag-over');
+            });
+
+            card.addEventListener('drop', (event) => {
+                event.preventDefault();
+                card.classList.remove('drag-over');
+
+                const targetId = card.dataset.songId;
+                if (!draggedId || !targetId || draggedId === targetId) {
+                    return;
+                }
+
+                sourceInput.value = draggedId;
+                targetInput.value = targetId;
+                reorderForm.submit();
+            });
+        });
+    </script>
+</body>
+</html>

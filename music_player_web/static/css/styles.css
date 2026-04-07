@@ -1,0 +1,256 @@
+:root {
+    --bg-main: #f3efe6;
+    --bg-card: #fffdfa;
+    --ink: #18222f;
+    --muted: #56616f;
+    --primary: #007a67;
+    --primary-dark: #005849;
+    --danger: #a1283b;
+    --danger-dark: #7d1c2d;
+    --ring: #d2f0e9;
+    --line: #ddd4c8;
+    --shadow: 0 12px 30px rgba(24, 34, 47, 0.11);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    color: var(--ink);
+    background:
+        radial-gradient(circle at 10% 20%, #fff9ec 0%, transparent 40%),
+        radial-gradient(circle at 90% 10%, #d8efe9 0%, transparent 35%),
+        var(--bg-main);
+    min-height: 100vh;
+}
+
+.layout {
+    width: min(1000px, 92vw);
+    margin: 32px auto 56px;
+    display: grid;
+    gap: 18px;
+}
+
+.hero {
+    background: linear-gradient(135deg, #ffffff 0%, #e7f6f2 100%);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+}
+
+.hero-kicker {
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.75rem;
+    color: var(--primary-dark);
+    font-weight: 700;
+}
+
+h1 {
+    margin: 8px 0;
+    font-size: clamp(1.5rem, 3vw, 2.3rem);
+}
+
+.hero-subtitle {
+    margin: 0;
+    color: var(--muted);
+}
+
+.panel {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+}
+
+h2 {
+    margin: 0 0 14px;
+    font-size: 1.2rem;
+}
+
+.song-title {
+    margin: 6px 0 4px;
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.song-artist,
+.muted {
+    margin: 0;
+    color: var(--muted);
+}
+
+.actions-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.btn {
+    border: 0;
+    border-radius: 12px;
+    padding: 10px 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.1s ease, filter 0.2s ease;
+}
+
+.btn:hover {
+    filter: brightness(0.95);
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: #fff;
+}
+
+.btn-secondary {
+    background: #e5f5f1;
+    color: var(--primary-dark);
+}
+
+.btn-danger {
+    background: var(--danger);
+    color: #fff;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.stack {
+    display: grid;
+    gap: 8px;
+}
+
+label {
+    font-weight: 600;
+    font-size: 0.93rem;
+}
+
+input {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font: inherit;
+    background: #fff;
+}
+
+input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--ring);
+    outline: none;
+}
+
+.songs {
+    display: grid;
+    gap: 10px;
+}
+
+.drag-help {
+    margin-bottom: 10px;
+}
+
+.song-card {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 14px;
+    background: #fff;
+    cursor: grab;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.song-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(24, 34, 47, 0.08);
+}
+
+.song-card.active {
+    border-color: var(--primary);
+    background: #f1fbf8;
+}
+
+.song-card.dragging {
+    opacity: 0.45;
+    cursor: grabbing;
+}
+
+.song-card.drag-over {
+    border-color: var(--primary-dark);
+    background: #ebf8f4;
+}
+
+.song-card-title {
+    margin: 0;
+    font-weight: 700;
+}
+
+.song-card-artist {
+    margin: 4px 0 8px;
+    color: var(--muted);
+}
+
+.badge {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #0c6d5c;
+    background: #dcf4ee;
+    border-radius: 999px;
+    padding: 4px 10px;
+}
+
+.alerts {
+    display: grid;
+    gap: 8px;
+}
+
+.alert {
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 0.95rem;
+    border: 1px solid;
+}
+
+.alert-success {
+    color: #0d5b4e;
+    border-color: #7bc8b8;
+    background: #e4f7f2;
+}
+
+.alert-error {
+    color: #6e1c2b;
+    border-color: #e3a7b3;
+    background: #ffecef;
+}
+
+@media (max-width: 760px) {
+    .layout {
+        margin-top: 18px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .actions-row {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}
